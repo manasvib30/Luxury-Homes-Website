@@ -1,0 +1,400 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Luxury Homes — Demo</title>
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+         :root {
+            --accent: #0d6efd;
+        }
+        
+        body {
+            font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+        }
+        
+        .hero {
+            background: linear-gradient(180deg, rgba(13, 110, 253, 0.08), rgba(255, 255, 255, 0));
+            padding: 6rem 0 4rem;
+        }
+        
+        .hero .lead {
+            font-size: 1.05rem
+        }
+        
+        .property-card {
+            border: 0;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 8px 30px rgba(12, 20, 30, 0.08);
+        }
+        
+        .custom-bg {
+            background: #ffe8e8;
+            /* Change to any color you want */
+        }
+        
+        .property-card .img-wrap {
+            height: 220px;
+            overflow: hidden
+        }
+        
+        .property-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover
+        }
+        
+        .badge-price {
+            background: linear-gradient(90deg, #111827, #0d6efd);
+            color: #fff;
+            padding: .35rem .6rem;
+            border-radius: 8px;
+            font-weight: 600
+        }
+        
+        .features i {
+            color: var(--accent);
+            margin-right: .35rem
+        }
+        
+        .gallery img {
+            height: 180px;
+            object-fit: cover;
+            border-radius: 8px
+        }
+        
+        footer {
+            background: #0f1724;
+            color: #cbd5e1;
+            padding: 2.5rem 0
+        }
+        
+        .property-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .property-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2), 0 0 20px rgba(13, 110, 253, 0.6), 0 0 40px rgba(13, 110, 253, 0.4);
+        }
+        /* Glow + Hover Effect for All Buttons */
+        
+        .btn {
+            transition: 0.3s ease;
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 0 10px rgba(13, 110, 253, 0.7), 0 0 20px rgba(13, 110, 253, 0.5), 0 0 30px rgba(13, 110, 253, 0.3);
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 0 10px rgba(13, 110, 253, 0.7), 0 0 20px rgba(13, 110, 253, 0.5), 0 0 30px rgba(13, 110, 253, 0.3);
+        }
+        
+        @keyframes bgShift {
+            0% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+        
+        .hero {
+            background-image: url('https://images.unsplash.com/photo-1505691723518-36a2f6b7e29f?q=80&w=1600&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            /* simple parallax on desktop */
+            position: relative;
+            padding: 8rem 0;
+            color: #fff;
+        }
+        /* dark overlay for contrast */
+        
+        .hero::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            right: 0;
+            top: 0;
+            bottom: 0;
+            background: linear-gradient(180deg, rgba(2, 6, 23, 0.6), rgba(2, 6, 23, 0.35));
+            z-index: 0;
+        }
+        
+        .hero .container {
+            position: relative;
+            z-index: 2;
+        }
+        /* content above overlay */
+        
+        .btn-outline-primary:hover {
+            background: #0d6efd;
+            color: #fff;
+            box-shadow: 0 0 10px rgba(13, 110, 253, 0.7), 0 0 20px rgba(13, 110, 253, 0.5);
+        }
+        
+        @media(min-width:992px) {
+            .hero {
+                padding: 8rem 0
+            }
+        }
+        
+        #head {
+            text-shadow: 5px, 9px, 6px;
+        }
+        /* #sea {
+            padding: 12px 24px;
+            background: #6c5ce7;
+            border-radius: 8px;
+            color: white;
+            transition: 0.3s;
+        } */
+        
+        #sea:hover {
+            box-shadow: 0 0 15px rgba(108, 92, 231, 0.7);
+        }
+        
+        #style {
+            text-shadow: 5px, 9px, 6px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm">
+        <div class="container">
+            <!-- Link back to index.html -->
+            <a class="navbar-brand fw-bold" href="index.html">Luxury<span class="text-primary">Homes</span></a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="nav">
+                <ul class="navbar-nav ms-auto align-items-lg-center">
+                    <li class="nav-item"><a class="nav-link active" href="#">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#properties">Properties</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#gallery">Gallery</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+                    <li class="nav-item ms-3 d-none d-lg-block"><a class="btn btn-primary" href="#contact">Get In Touch</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero" style="background-color: #4781c7c9">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <h1 class="display-5 fw-bold" style="color: #f0f8ff;">Beautiful, modern homes crafted for extraordinary living</h1>
+                    <p id="style" style="color: #fff6ea;font-style: italic; font-family: Inter, system-ui, -apple-system, " Segoe UI ", Roboto, "Helvetica Neue ", Arial;">We design and build responsive, user-friendly property websites and e-commerce experiences. Explore premium listings with detailed features and immersive images.</p>
+                    <div class="mt-4">
+                        <a href="#properties" class="btn btn-primary me-2">Explore Properties</a>
+                        <a href="#contact" class="btn btn-outline-primary">Request a Tour</a>
+                    </div>
+                </div>
+                <div class="col-lg-5 offset-lg-1">
+                    <div class="card p-3 property-card">
+                        <div class="img-wrap"><img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=1400&auto=format&fit=crop&ixlib=rb-4.0.3&s=abcd" alt="Modern house"></div>
+                        <div class="p-3">
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <div>
+                                    <h5 class="mb-0" id="sea">Seaside Villa</h5>
+                                    <small class="text-muted">4 beds • 3 baths • 3500 sqft</small>
+                                </div>
+                                <div class="text-end">
+                                    <div class="badge-price">₹11.09 crore</div>
+                                    <small class="d-block text-muted">Per property</small>
+                                </div>
+                            </div>
+                            <p class="mb-2 text-muted small">A modern villa with floor-to-ceiling windows, ocean views, and an open-concept living area.</p>
+                            <div class="d-flex justify-content-between align-items-center features small">
+                                <div><i class="fa fa-check"></i>Pool</div>
+                                <div><i class="fa fa-check"></i>Garage</div>
+                                <div><i class="fa fa-check"></i>Smart Home</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROPERTIES GRID -->
+    <section id="properties" class="py-5">
+        <div class="container">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h3 class="mb-0">Featured Properties</h3>
+                <div>
+                    <button class="btn btn-outline-secondary btn-sm me-2" id="sortPrice">Sort by Price</button>
+                    <button class="btn btn-outline-secondary btn-sm" id="filterEcom">E-commerce Ready</button>
+                </div>
+            </div>
+
+            <div class="row g-4" id="listings">
+                <!-- Card 1 -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="card property-card">
+                        <div class="img-wrap"><img src="urban soft.avif" alt="House 1"></div>
+                        <div class="p-3">
+                            <h5>Urban Loft</h5>
+                            <p class="small text-muted">2 beds • 2 baths • 1200 sqft</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div class="small text-muted">Downtown</div>
+                                <div class="badge-price">₹3.73 crores</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="card property-card">
+                        <div class="img-wrap"><img src="Luxury family.png" alt="House 2"></div>
+                        <div class="p-3">
+                            <h5>Family House</h5>
+                            <p class="small text-muted">3 beds • 2 baths • 1800 sqft</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div class="small text-muted">Suburbs</div>
+                                <div class="badge-price">₹5.719 crores</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="card property-card">
+                        <div class="img-wrap"><img src="mountain retreat.png" alt="House 3"></div>
+                        <div class="p-3">
+                            <h5>Mountain Retreat</h5>
+                            <p class="small text-muted">4 beds • 4 baths • 3000 sqft</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div class="small text-muted">Highlands</div>
+                                <div class="badge-price">₹8.69</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- GALLERY -->
+    <section id="gallery" class="py-5 bg-light">
+        <div class="container">
+            <h3 class="mb-4">Gallery</h3>
+            <div class="row g-3 gallery">
+                <div class="col-6 col-md-3"><img src="Luxury family.png" class="w-100" alt="g1"></div>
+                <div class="col-6 col-md-3"><img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=abcd" class="w-100" alt="g2"></div>
+                <div class="col-6 col-md-3"><img src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=efgh" class="w-100" alt="g3"></div>
+                <div class="col-6 col-md-3"><img src="mountain retreat.png" class="w-100" alt="g4"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="py-5">
+        <div class="container">
+            <h3 class="mb-4">Get In Touch</h3>
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <form id="contactForm" class="card p-4 shadow-sm">
+                        <div class="mb-3">
+                            <label class="form-label">Name</label>
+                            <input type="text" class="form-control" id="name" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Email</label>
+                            <input type="email" class="form-control" id="email" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Message</label>
+                            <textarea class="form-control" id="message" rows="4" required></textarea>
+                        </div>
+                        <button class="btn btn-primary" type="submit">Send Message</button>
+                        <div id="formAlert" class="mt-3" style="display:none"></div>
+                    </form>
+                </div>
+                <div class="col-md-6">
+                    <div class="card p-4 h-100">
+                        <h5>Office</h5>
+                        <p class="mb-1 small text-muted">123 Ocean Drive, Georgia, USA</p>
+                        <p class="small text-muted">Phone: (212) 123-4567</p>
+                        <hr>
+                        <h6 class="mb-2">Opening Hours</h6>
+                        <p class="small text-muted">Mon - Fri: 9:00 AM - 6:00 PM</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <h5 class="mb-1">LuxuryHomes</h5>
+                    <p class="small text-muted mb-0">Crafting beautiful online experiences for premium properties.</p>
+                </div>
+                <div class="col-md-6 text-md-end mt-3 mt-md-0">
+                    <small class="d-block">© <span id="year"></span> LuxuryHomes — All rights reserved By Manasvi</small>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS + small custom scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Insert current year
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // Simple contact form handler (demo only)
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const alertBox = document.getElementById('formAlert');
+            alertBox.style.display = 'block';
+            alertBox.className = 'alert alert-success';
+            alertBox.textContent = 'Thanks! Your message has been received (demo).';
+            this.reset();
+        });
+
+        // Small interactive features
+        document.getElementById('sortPrice').addEventListener('click', function() {
+            // naive sort: reorder cards by price shown in badge-price
+            const container = document.getElementById('listings');
+            const cards = Array.from(container.querySelectorAll('.col-md-6'));
+            cards.sort((a, b) => {
+                const pa = parseInt(a.querySelector('.badge-price').textContent.replace(/[^0-9]/g, ''), 10);
+                const pb = parseInt(b.querySelector('.badge-price').textContent.replace(/[^0-9]/g, ''), 10);
+                return pa - pb;
+            });
+            cards.forEach(c => container.appendChild(c));
+        });
+
+        document.getElementById('filterEcom').addEventListener('click', function() {
+            // demo filter toggle — highlights properties that are "e-commerce ready" (none in demo)
+            alert('Filter applied: Showing e-commerce-ready listings (demo).');
+        });
+    </script>
+</body>
+
+</html>

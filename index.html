@@ -1,0 +1,516 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Luxury Homes — Coming Soon</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+         :root {
+            --accent: #0d6efd;
+            --bg: #081226;
+            --card: #0f1724
+        }
+        
+        * {
+            box-sizing: border-box
+        }
+        
+        body {
+            margin: 0;
+            font-family: 'Poppins', system-ui, Arial;
+            background: radial-gradient(1200px 600px at 10% 10%, rgba(13, 110, 253, 0.06), transparent), linear-gradient(180deg, #061021 0%, #07132a 100%);
+            color: #e6eef8;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center
+        }
+        
+        .wrap {
+            width: 100%;
+            max-width: 1100px;
+            padding: 48px
+        }
+        
+        .panel {
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0.01));
+            border-radius: 16px;
+            padding: 32px;
+            box-shadow: 0 10px 40px rgba(2, 6, 23, 0.6);
+            position: relative;
+            overflow: hidden
+        }
+        /* animated skyline background */
+        
+        .skyline {
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            height: 160px;
+            background-repeat: no-repeat;
+            background-position: center bottom;
+            opacity: 0.12;
+            filter: blur(6px);
+            transform: translateY(30px);
+            animation: rise 6s ease-in-out infinite alternate
+        }
+        
+        @keyframes rise {
+            from {
+                transform: translateY(30px)
+            }
+            to {
+                transform: translateY(0)
+            }
+        }
+        
+        header {
+            display: flex;
+            align-items: center;
+            gap: 18px
+        }
+        /* 🔥 UPDATED LOGO HEADING */
+        
+        .brand {
+            font-weight: 700;
+            font-size: 32px;
+            letter-spacing: 0.5px;
+            color: #ffffff;
+            text-decoration: none;
+            transition: transform 0.2s ease;
+        }
+        
+        .brand span {
+            color: var(--accent);
+        }
+        
+        .brand:hover {
+            transform: scale(1.05);
+        }
+        
+        h1 {
+            margin: 12px 0 6px;
+            font-size: 34px;
+            line-height: 1.05
+        }
+        
+        p.lead {
+            margin: 0;
+            color: rgba(230, 238, 248, 0.8)
+        }
+        
+        .content {
+            display: grid;
+            grid-template-columns: 1fr 380px;
+            gap: 32px;
+            margin-top: 28px;
+            align-items: start
+        }
+        
+        .left {
+            min-height: 220px
+        }
+        
+        .countdown {
+            display: flex;
+            gap: 12px;
+            margin-top: 20px
+        }
+        
+        .countdown .box {
+            background: linear-gradient(180deg, #0b1a2a, #091421);
+            padding: 16px;
+            border-radius: 10px;
+            min-width: 84px;
+            text-align: center;
+            box-shadow: inset 0 -3px 6px rgba(0, 0, 0, 0.4)
+        }
+        
+        .box .num {
+            font-size: 20px;
+            font-weight: 700
+        }
+        
+        .box .label {
+            font-size: 12px;
+            color: rgba(230, 238, 248, 0.6);
+            margin-top: 6px
+        }
+        
+        .right {
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), transparent);
+            padding: 18px;
+            border-radius: 12px
+        }
+        
+        .card-thumb {
+            height: 200px;
+            border-radius: 10px;
+            background-image: url(https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=1400&auto=format&fit=crop&ixlib=rb-4.0.3&s=abcd);
+            display: flex;
+            align-items: end;
+            padding: 14px;
+            background-size: cover;
+        }
+        
+        .thumb-title {
+            font-weight: 600
+        }
+        
+        input[type=email] {
+            width: 100%;
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            background: transparent;
+            color: inherit
+        }
+        
+        .btn {
+            display: inline-block;
+            margin-top: 10px;
+            padding: 10px 14px;
+            border-radius: 10px;
+            background: linear-gradient(90deg, var(--accent), #6aa0ff);
+            border: 0;
+            color: #fff;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 8px 30px rgba(13, 110, 253, 0.18);
+            transition: transform .18s ease, box-shadow .18s ease
+        }
+        
+        .btn:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 16px 45px rgba(13, 110, 253, 0.28)
+        }
+        
+        .chip {
+            background: rgba(255, 255, 255, 0.03);
+            padding: 8px 10px;
+            border-radius: 999px;
+            font-size: 13px
+        }
+        
+        .socials {
+            display: flex;
+            gap: 10px;
+            margin-top: 12px
+        }
+        
+        .floating-card {
+            position: absolute;
+            right: 36px;
+            top: -36px;
+            background: linear-gradient(180deg, #0b1722, #0c1e30);
+            padding: 14px;
+            border-radius: 12px;
+            box-shadow: 0 12px 40px rgba(2, 6, 23, 0.6);
+            transform: rotate(-6deg);
+            animation: float 4s ease-in-out infinite
+        }
+        
+        @keyframes float {
+            0% {
+                transform: translateY(0) rotate(-6deg)
+            }
+            50% {
+                transform: translateY(-12px) rotate(-6deg)
+            }
+            100% {
+                transform: translateY(0) rotate(-6deg)
+            }
+        }
+        
+        footer {
+            margin-top: 18px;
+            color: rgba(230, 238, 248, 0.55);
+            font-size: 13px
+        }
+        
+        @media(max-width:900px) {
+            .content {
+                grid-template-columns: 1fr
+            }
+            .floating-card {
+                display: none
+            }
+            .skyline {
+                height: 120px
+            }
+        }
+        /* =========================
+   Clickable heading effects
+   Two variants: Animated (breathing) and Pulsing
+   Use class .glow-animated or .glow-pulse on #Luxuryhead
+   ========================= */
+        /* base styling (keeps your .brand look + cursor hint) */
+        
+        #Luxuryhead {
+            position: relative;
+            display: inline-block;
+            font-weight: 700;
+            font-size: 32px;
+            letter-spacing: 0.5px;
+            color: #ffffff;
+            text-decoration: none;
+            cursor: pointer;
+            /* clickable hint */
+            transition: transform 0.25s ease, text-shadow 0.25s ease;
+            -webkit-tap-highlight-color: transparent;
+        }
+        /* keep existing accent span behavior */
+        
+        #Luxuryhead span {
+            color: var(--accent);
+        }
+        /* small scale on hover to reinforce clickability */
+        
+        #Luxuryhead:hover {
+            transform: scale(1.06);
+        }
+        /* -------------------------
+   1) Animated Glow — soft breathing
+   subtle glow that slowly brightens/fades
+   ------------------------- */
+        
+        .glow-animated {
+            /* create layered glow via text-shadow so the title itself glows */
+            text-shadow: 0 0 6px rgba(13, 110, 253, 0.18), 0 0 18px rgba(13, 110, 253, 0.09);
+            /* slightly heavier base shadow so animation reads well */
+            transition: transform 0.25s ease;
+        }
+        /* pseudo-element for a subtle halo */
+        
+        .glow-animated::before {
+            content: "";
+            position: absolute;
+            inset: -6px -12px -10px -6px;
+            /* top right bottom left */
+            border-radius: 8px;
+            pointer-events: none;
+            background: radial-gradient(ellipse at center, rgba(13, 110, 253, 0.14) 0%, rgba(13, 110, 253, 0.06) 40%, transparent 60%);
+            opacity: 0.7;
+            transform: scale(0.98);
+            filter: blur(8px);
+            transition: opacity 0.25s ease, transform 0.25s ease;
+            z-index: -1;
+        }
+        /* breathing animation */
+        
+        @keyframes breathe {
+            0% {
+                opacity: 0.55;
+                transform: scale(0.98);
+            }
+            50% {
+                opacity: 1;
+                transform: scale(1.02);
+            }
+            100% {
+                opacity: 0.55;
+                transform: scale(0.98);
+            }
+        }
+        
+        .glow-animated::before {
+            animation: breathe 3.6s ease-in-out infinite;
+        }
+        /* stronger text-shadow on hover for emphasis */
+        
+        .glow-animated:hover {
+            text-shadow: 0 0 8px rgba(13, 110, 253, 0.28), 0 0 28px rgba(13, 110, 253, 0.14);
+        }
+        /* -------------------------
+   2) Pulsing Glow — rhythmic
+   noticeable pulse useful for CTA headings
+   ------------------------- */
+        
+        .glow-pulse {
+            /* base glow */
+            text-shadow: 0 0 6px rgba(255, 255, 255, 0.06), 0 0 10px rgba(13, 110, 253, 0.25);
+            transition: transform 0.22s ease;
+        }
+        /* pulse element under the heading */
+        
+        .glow-pulse::after {
+            content: "";
+            position: absolute;
+            left: -8px;
+            right: -8px;
+            bottom: -6px;
+            height: 6px;
+            border-radius: 6px;
+            background: linear-gradient(90deg, rgba(255, 255, 255, 0.925), rgba(106, 160, 255, 0.18));
+            filter: blur(6px);
+            opacity: 50;
+            transform-origin: center;
+            pointer-events: none;
+            z-index: -1;
+        }
+        /* pulsing animation */
+        
+        @keyframes pulse {
+            0% {
+                transform: scaleX(0.9);
+                opacity: 0.55;
+            }
+            50% {
+                transform: scaleX(1.1);
+                opacity: 1;
+            }
+            100% {
+                transform: scaleX(0.9);
+                opacity: 0.55;
+            }
+        }
+        
+        .glow-pulse::after {
+            animation: pulse 1.8s ease-in-out infinite;
+        }
+        /* make hover add a small pop */
+        
+        .glow-pulse:hover {
+            transform: translateY(-3px) scale(1.04);
+            text-shadow: 9px, 10px, 12px rgba(13, 110, 253, 0.36), 0 0 30px rgba(13, 110, 253, 0.18);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="wrap">
+        <div class="panel" role="main" aria-labelledby="headline">
+
+            <div class="skyline"></div>
+
+            <header>
+                <!-- <a id="Luxuryhead" href="luxuryhomes.html" class="brand">
+                   Luxury<span>Homes</span>
+                </a> -->
+                <a id="Luxuryhead" href="luxuryhomes.html" class="brand glow-pulse">
+  Luxury<span>Homes</span>
+</a>
+
+
+                <div style="flex:1"></div>
+                <nav aria-label="Top links"><span class="chip">Premium Properties</span></nav>
+            </header>
+
+            <h1 id="headline">We're building something beautiful — coming soon</h1>
+            <p class="lead">A refined property marketplace for premium homes, tours and trusted listings. We'll be live on <strong id="launchDateText">Dec 06, 2025</strong>.</p>
+
+            <div class="content">
+                <div class="left">
+
+                    <div class="countdown">
+                        <div class="box">
+                            <div class="num" id="days">0</div>
+                            <div class="label">Days</div>
+                        </div>
+                        <div class="box">
+                            <div class="num" id="hours">0</div>
+                            <div class="label">Hours</div>
+                        </div>
+                        <div class="box">
+                            <div class="num" id="mins">0</div>
+                            <div class="label">Minutes</div>
+                        </div>
+                        <div class="box">
+                            <div class="num" id="secs">0</div>
+                            <div class="label">Seconds</div>
+                        </div>
+                    </div>
+
+                    <p style="margin-top:18px">Want early access? Join our waitlist…</p>
+
+                    <form id="waitlist">
+                        <input type="email" id="email" placeholder="your@email.com" required>
+                        <button class="btn" type="submit">Join Waitlist</button>
+                        <div id="msg" style="margin-top:10px;font-size:14px"></div>
+                    </form>
+
+                    <footer>© <span id="year"></span> LuxuryHomes — Crafted with care</footer>
+                </div>
+
+                <aside class="right">
+                    <div class="card-thumb">
+                        <div>
+                            <div class="thumb-title">Seaside Villa</div>
+                            <div style="font-size:13px;color:rgba(230,238,248,0.6)">4 beds • 3 baths • 3500 sqft</div>
+                        </div>
+                    </div>
+
+                    <div style="margin-top:12px">
+                        <div class="socials">
+                            <div class="chip">Instagram</div>
+                            <div class="chip">LinkedIn</div>
+                            <div class="chip">Contact</div>
+                        </div>
+
+                        <p style="margin-top:12px;color:rgba(230,238,248,0.65)">Preview of the premium listing experience…</p>
+                    </div>
+                </aside>
+
+                <div class="floating-card">
+                    <div style="font-size:13px;color:rgba(230,238,248,0.7)">Featured</div>
+                    <div style="font-weight:700;margin-top:6px">Hilltop Mansion</div>
+                    <div style="font-size:13px;color:rgba(230,238,248,0.6);margin-top:6px">₹12.9 crore • 6 beds</div>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        const launchDate = new Date('2025-12-06T09:00:00+05:30');
+
+        document.getElementById('launchDateText').textContent =
+            launchDate.toLocaleDateString('en-GB', {
+                day: '2-digit',
+                month: 'short',
+                year: 'numeric'
+            });
+
+        function updateCountdown() {
+            const now = new Date();
+            const diff = Math.max(0, launchDate - now);
+            const s = Math.floor(diff / 1000) % 60;
+            const m = Math.floor(diff / 1000 / 60) % 60;
+            const h = Math.floor(diff / 1000 / 60 / 60) % 24;
+            const d = Math.floor(diff / 1000 / 60 / 60 / 24);
+
+            document.getElementById('days').textContent = d;
+            document.getElementById('hours').textContent = String(h).padStart(2, '0');
+            document.getElementById('mins').textContent = String(m).padStart(2, '0');
+            document.getElementById('secs').textContent = String(s).padStart(2, '0');
+        }
+
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+
+        document.getElementById('waitlist').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const email = document.getElementById('email').value.trim();
+            if (!email) return;
+
+            const list = JSON.parse(localStorage.getItem('waitlist') || '[]');
+            if (!list.includes(email)) list.push(email);
+            localStorage.setItem('waitlist', JSON.stringify(list));
+
+            document.getElementById('msg').textContent =
+                'Thanks — we\'ll notify you at ' + email + '! (demo)';
+
+            document.getElementById('email').value = '';
+        });
+    </script>
+
+</body>
+
+</html>
